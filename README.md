@@ -70,6 +70,12 @@ Each variable is a group named `<domain>/<variable>`, and
 [`catalog.json`](https://data.source.coop/tge-labs/worldtensor/worldtensor.zarr/catalog.json)
 lists them all. Longitudes run from 0 to 359.75.
 
+For data by country and region instead of by grid cell, see
+[Matrioskale](https://github.com/crp94/matrioskale-pipeline)
+([preprint](https://arxiv.org/abs/2612.38928),
+[explorer](https://matrioskale.eunice-erc.eu/)), a multiscale dataset that uses
+WorldTensor as one of its sources.
+
 ---
 
 ## Repository structure
