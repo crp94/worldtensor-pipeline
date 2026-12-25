@@ -1,8 +1,15 @@
 # WorldTensor
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19184043.svg)](https://doi.org/10.5281/zenodo.19184043)
+[![Paper](https://img.shields.io/badge/paper-Scientific%20Data-1f6feb)](https://doi.org/10.1038/s41597-026-07913-w)
+[![Data DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19047618.svg)](https://doi.org/10.5281/zenodo.19047618)
+[![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19184043.svg)](https://doi.org/10.5281/zenodo.19184043)
 
-**A Harmonized Dataset for Earth System Foundation Models**
+**A harmonised dataset for Earth system foundation models**
+
+[Paper](https://doi.org/10.1038/s41597-026-07913-w) ·
+[Data on Zenodo](https://doi.org/10.5281/zenodo.19047618) ·
+[Cloud version](https://source.coop/tge-labs/worldtensor) ·
+[Interactive viewer](https://research.taylorgeospatial.org/worldtensor-geozarr/)
 
 WorldTensor aligns hundreds of environmental and socioeconomic variables onto a
 shared 0.25° latitude-longitude grid and annual temporal framework. The dataset
@@ -17,8 +24,51 @@ and quality-check the dataset, together with PyTorch examples for machine learni
 ingestion. The released data files are distributed separately via
 [Zenodo](https://zenodo.org/records/19047618).
 
-> Rodriguez-Pardo, C. and Tavoni, M. (2026). WorldTensor: A Harmonized Dataset
-> for Earth System Foundation Models. *Nature Scientific Data* (submitted).
+> Rodriguez-Pardo, C. and Tavoni, M. (2026). A harmonised dataset for Earth
+> system foundation models. *Scientific Data* 13, 1598.
+> https://doi.org/10.1038/s41597-026-07913-w
+
+---
+
+## Explore the data online
+
+[Taylor Geospatial](https://taylorgeospatial.org) has converted the full release
+to GeoZarr, hosts it on
+[Source Cooperative](https://source.coop/tge-labs/worldtensor), and built an
+[interactive viewer](https://research.taylorgeospatial.org/worldtensor-geozarr/)
+for it. The viewer maps all 757 variables on a globe or a flat map, plays them
+through time, and plots the full history of any pixel you click.
+
+[![WorldTensor viewer showing mean 2-metre temperature in 2025 on a globe centred on northern Italy, with a 1940-2025 time series for the selected pixel](docs/images/viewer-temperature.webp)](https://research.taylorgeospatial.org/worldtensor-geozarr/#v=climate/t2m_mean&y=2025&c=turbo&@=9.25,45.50,2.00)
+
+| Population density, 2020 | Ocean chlorophyll-a, 2023 | Soil clay content, 15-30 cm |
+|---|---|---|
+| [![Viewer showing 2020 population density over South and East Asia](docs/images/viewer-population.webp)](https://research.taylorgeospatial.org/worldtensor-geozarr/#v=human_systems/population_density&y=2020&c=inferno&@=90.40,23.75,2.30) | [![Viewer showing mean 2023 chlorophyll-a concentration in the Atlantic Ocean](docs/images/viewer-chlorophyll.webp)](https://research.taylorgeospatial.org/worldtensor-geozarr/#v=ocean/chl_mean&y=2023&c=haline&@=-30.00,15.00,2.20) | [![Viewer showing soil clay content at 15 to 30 cm depth over South America](docs/images/viewer-soil-clay.webp)](https://research.taylorgeospatial.org/worldtensor-geozarr/#v=static/soil_properties/clay_15-30cm_mean&c=gist_earth&@=-60.00,-12.00,2.20) |
+
+*Screenshots of the Taylor Geospatial viewer
+([source code](https://github.com/taylor-geospatial/worldtensor-geozarr), MIT).
+Basemap © OpenStreetMap contributors, © CARTO.*
+
+You can also read single variables from the cloud without downloading the
+dataset:
+
+```bash
+pip install xarray "zarr>=3" fsspec aiohttp
+```
+
+```python
+import xarray as xr
+
+store = "https://data.source.coop/tge-labs/worldtensor/worldtensor.zarr"
+ds = xr.open_zarr(f"{store}/climate/t2m_mean")
+
+# Mean 2 m temperature near Milan in 2025, in kelvin
+print(ds.t2m_mean.sel(time="2025", lat=45.5, lon=9.25, method="nearest").values)
+```
+
+Each variable is a group named `<domain>/<variable>`, and
+[`catalog.json`](https://data.source.coop/tge-labs/worldtensor/worldtensor.zarr/catalog.json)
+lists them all. Longitudes run from 0 to 359.75.
 
 ---
 
@@ -81,8 +131,8 @@ worldtensor/
 ### 1. Clone and install
 
 ```bash
-git clone <REPOSITORY_URL>
-cd worldtensor
+git clone https://github.com/crp94/worldtensor-pipeline.git
+cd worldtensor-pipeline
 
 python -m venv .venv
 source .venv/bin/activate
@@ -224,8 +274,9 @@ This adds `torch`, `torchgeo`, and `scikit-learn`.
 
 ### Option A: Download the pre-built dataset
 
-The released WorldTensor files are available on Zenodo. Download and extract
-them into `data/final/`:
+The released WorldTensor files are available on
+[Zenodo](https://doi.org/10.5281/zenodo.19047618), as one zip file per domain.
+Download and extract them into `data/final/`:
 
 ```bash
 mkdir -p data/final
@@ -473,7 +524,8 @@ tiled products.
 
 ## License
 
-This code is released under the [MIT License](LICENSE).
+This code is released under the [MIT License](LICENSE). The released data files
+are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Source datasets used to construct WorldTensor are publicly available from the
 repositories cited in the accompanying paper. Users should consult the original
@@ -487,11 +539,24 @@ If you use WorldTensor in your research, please cite the paper and dataset:
 
 ```bibtex
 @article{rodriguez-pardo2026worldtensor,
-  title   = {WorldTensor: A Harmonized Dataset for Earth System Foundation Models},
+  title   = {A harmonised dataset for Earth system foundation models},
   author  = {Rodriguez-Pardo, Carlos and Tavoni, Massimo},
-  journal = {Nature Scientific Data},
+  journal = {Scientific Data},
+  volume  = {13},
+  number  = {1},
+  pages   = {1598},
   year    = {2026},
-  note    = {submitted}
+  doi     = {10.1038/s41597-026-07913-w},
+  url     = {https://doi.org/10.1038/s41597-026-07913-w}
+}
+
+@dataset{rodriguez-pardo2026worldtensor-data,
+  title     = {Data for WorldTensor: A Harmonized Dataset for Earth System Foundation Models},
+  author    = {Rodriguez-Pardo, Carlos and Tavoni, Massimo},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.19047618},
+  url       = {https://doi.org/10.5281/zenodo.19047618}
 }
 
 @software{rodriguez-pardo2026worldtensor-code,
@@ -503,9 +568,6 @@ If you use WorldTensor in your research, please cite the paper and dataset:
   url       = {https://doi.org/10.5281/zenodo.19184043}
 }
 ```
-
-The released dataset is available separately at
-[Zenodo (10.5281/zenodo.19047618)](https://doi.org/10.5281/zenodo.19047618).
 
 ## Acknowledgements
 

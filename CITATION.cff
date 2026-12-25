@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use WorldTensor, please cite the paper and the dataset."
+title: "WorldTensor: Pipeline Code for Dataset Generation"
+type: software
+authors:
+  - family-names: Rodriguez-Pardo
+    given-names: Carlos
+    affiliation: "Politecnico di Milano"
+    orcid: "https://orcid.org/0000-0001-6121-7738"
+  - family-names: Tavoni
+    given-names: Massimo
+    affiliation: "Politecnico di Milano"
+    orcid: "https://orcid.org/0000-0001-5069-4707"
+doi: 10.5281/zenodo.19184043
+date-released: 2026-03-23
+license: MIT
+repository-code: "https://github.com/crp94/worldtensor-pipeline"
+preferred-citation:
+  type: article
+  title: "A harmonised dataset for Earth system foundation models"
+  authors:
+    - family-names: Rodriguez-Pardo
+      given-names: Carlos
+      orcid: "https://orcid.org/0000-0001-6121-7738"
+    - family-names: Tavoni
+      given-names: Massimo
+      orcid: "https://orcid.org/0000-0001-5069-4707"
+  journal: "Scientific Data"
+  volume: 13
+  issue: 1
+  start: 1598
+  year: 2026
+  month: 7
+  doi: 10.1038/s41597-026-07913-w
+  url: "https://doi.org/10.1038/s41597-026-07913-w"
+references:
+  - type: data
+    title: "Data for WorldTensor: A Harmonized Dataset for Earth System Foundation Models"
+    authors:
+      - family-names: Rodriguez-Pardo
+        given-names: Carlos
+      - family-names: Tavoni
+        given-names: Massimo
+    year: 2026
+    publisher:
+      name: Zenodo
+    doi: 10.5281/zenodo.19047618
+    license: CC-BY-4.0
